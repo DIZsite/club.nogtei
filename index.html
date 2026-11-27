@@ -43,7 +43,7 @@ dialog{color:var(--milk);background:linear-gradient(145deg,#5a142b,#30091c 75%);
 @media(max-width:1000px){.welcome-art{--card-width:240px;--gallery-gap:16px}}
 @media(max-width:700px){.welcome-art{width:min(100%,350px);height:305px;--card-width:190px;--gallery-gap:13px;margin-bottom:20px}.manicure-gallery{inset:5% -5% 8%}.gallery-card{border-radius:96px 96px 7px 7px}.gallery-card:after{inset:5px;border-radius:92px 92px 4px 4px}.gallery-pause{right:1%;bottom:0;width:36px;height:36px}.result-heading{gap:13px}.result-symbol{width:44px;height:44px}.result-heading h2{font-size:clamp(33px,10vw,45px)}.dialog-header{display:block;position:relative;text-align:center;padding:33px 0 22px}.dialog-header>div{width:100%}.dialog-header h2{max-width:290px;margin:0 auto;line-height:1.2}.dialog-header p{max-width:290px;margin:8px auto 0}.dialog-header>.icon-button{position:absolute;right:0;top:0}.preloader{padding:22px}.preloader-title{font-size:clamp(26px,7.8vw,48px)}.snow i:nth-child(n+27){display:none}}
 @media(max-width:360px){.welcome-art{height:270px;--card-width:175px}.preloader-title{font-size:27px}.result-symbol{width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.snow{display:none}.manicure-track{animation:none}.gallery-pause{display:none}.intro-letter{opacity:1;transform:none;filter:none}.preloader{transition:none}}
+
 
 /* Warm gold, supplied typography, entrance animations and six composed arches. */
 :root{--gold:#e8c58e;--gold-light:#f6ddaf;--display:'Berold',Georgia,serif}
@@ -70,7 +70,7 @@ h1 em,h2 em,h3 em{font-family:var(--display);font-style:normal}
 @media(max-width:1000px){.welcome-art{height:510px}.welcome-copy h1{font-size:35px}.birthday-copy h2{font-size:37px}.horoscope>h3{font-size:29px}}
 @media(max-width:700px){.welcome-art{width:min(100%,350px);height:400px;margin:0 auto 45px}.welcome-copy h1{font-size:clamp(26px,6.9vw,34px);line-height:1.23}.welcome-stage{padding-top:0}.birthday-copy h2{font-size:32px;line-height:1.3}.result-heading h2{font-size:clamp(28px,8.1vw,38px)}.result-symbol{width:36px;height:36px}.result-heading{gap:11px}.horoscope>h3{font-size:28px;line-height:1.35}.share-section h2{font-size:32px}.brand>span{font-size:22px}.brand small{font-size:9px}.preloader-title{font-size:clamp(24px,6.3vw,35px)}.secret strong{font-size:22px}.master h3{font-size:22px}.dialog-header h2{font-size:24px}.heading-reveal{transform:translateY(14px)}}
 @media(max-width:360px){.welcome-art{height:340px}.brand>span{font-size:19px}.brand small{font-size:8px}.brand-avatar{width:38px;height:38px}.result-heading h2{font-size:27px}.welcome-copy h1{font-size:24px}.birthday-copy h2{font-size:29px}}
-@media(prefers-reduced-motion:reduce){.heading-reveal{opacity:1;transform:none;filter:none;transition:none}.arch-slide{transition:none;transform:none}.gallery-pause{display:none}}
+
 @media(max-width:360px){.page-footer{gap:10px;align-items:center}.page-footer>span:first-child{white-space:nowrap;font-size:15px}.page-footer>span:last-child{font-size:9px;text-align:right}}
 
 /* A continuous left-to-right ribbon, with no visible carousel controls. */
@@ -80,7 +80,32 @@ h1,h2,h3,h1 em,h2 em,h3 em,.preloader-title,.preloader-line,.secret strong{font-
 @media(max-width:1000px){.welcome-art{height:500px;--arch-width:325px}}
 @media(max-width:700px){.welcome-art{width:calc(100% + 48px);max-width:none;height:400px;margin:0 -24px 25px;--arch-width:260px;--arch-gap:10px}}
 @media(max-width:360px){.welcome-art{width:calc(100% + 40px);height:340px;margin-left:-20px;margin-right:-20px;--arch-width:222px;--arch-gap:8px}}
-@media(prefers-reduced-motion:reduce){.arch-track{animation:none;transform:none;will-change:auto}.arch-group[aria-hidden=true]{display:none}.arch-carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none}}
+
+
+/* Mobile repair: effects are controlled explicitly; system reduced motion remains the default. */
+.masthead-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#motion-toggle{display:none !important}
+.motion-toggle{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:50px;padding:10px 13px;color:var(--accent);min-width:44px;min-height:44px;font-size:11px}
+.motion-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4}
+.motion-toggle .motion-slash{display:none}
+.motion-toggle[aria-pressed="false"] .motion-slash{display:block}
+.snow canvas{display:block;width:100%;height:100%}
+.arch-track{animation:none!important;transform:translate3d(0,0,0);will-change:transform}
+.arch-slide img{filter:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.arch-carousel{touch-action:pan-y pinch-zoom}
+html[data-motion="off"]{scroll-behavior:auto}
+html[data-motion="off"] .snow{display:none}
+html[data-motion="off"] .arch-track{transform:none!important;will-change:auto}
+html[data-motion="off"] .arch-group[aria-hidden="true"]{display:none}
+html[data-motion="off"] .arch-carousel{overflow-x:auto;mask-image:none;-webkit-mask-image:none;touch-action:auto}
+html[data-motion="off"] .heading-reveal{opacity:1;transform:none;filter:none;transition:none}
+html[data-motion="off"] .intro-letter{opacity:1;transform:none;filter:none;animation:none}
+html[data-motion="off"] .intro-stars span{animation:none;opacity:.4}
+html[data-motion="off"] .preloader{transition:none}
+html[data-motion="off"] .magic-wheel{transition:none!important}
+@media(max-width:700px){.motion-toggle{width:42px;height:42px;min-width:42px;min-height:42px;padding:10px}.motion-toggle>span{display:none}.masthead-actions{gap:6px}.arch-slide img{filter:none}.heading-reveal{filter:none;transition:opacity .8s ease,transform .9s ease}}
+@media(max-width:360px){.masthead{gap:7px}.brand>span{font-size:17px}.brand small{font-size:7px;letter-spacing:.13em}.masthead-actions{gap:4px}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .snow{display:none}html:not([data-motion="on"]) .intro-letter{animation:none;opacity:1;transform:none;filter:none}html:not([data-motion="on"]) .intro-stars span{animation:none;opacity:.4}html:not([data-motion="on"]) .heading-reveal{opacity:1;transform:none;filter:none;transition:none}}
 
 </style>
   
@@ -100,7 +125,7 @@ h1,h2,h3,h1 em,h2 em,h3 em,.preloader-title,.preloader-line,.secret strong{font-
       <span>Яна Бирганова<small>МАСТЕР МАНИКЮРА</small></span>
     </a>
     <span class="masthead-season">Декабрь 2026</span>
-    <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/><path class="sound-slash" d="m15 9 6 6m0-6-6 6"/></svg><span id="sound-label">Звук</span></button>
+    <div class="masthead-actions"><button id="motion-toggle" class="motion-toggle" type="button" aria-label="Остановить анимацию" aria-pressed="true" title="Остановить движение фотографий и снега"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/><path class="motion-slash" d="M3 3l18 18"/></svg><span>Эффекты</span></button><button id="sound-toggle" class="sound-toggle" type="button" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/><path class="sound-slash" d="m15 9 6 6m0-6-6 6"/></svg><span id="sound-label">Звук</span></button></div>
   </header>
 
   <main id="main">
@@ -173,7 +198,7 @@ h1,h2,h3,h1 em,h2 em,h3 em,.preloader-title,.preloader-line,.secret strong{font-
   <footer class="page-footer"><span>С теплом, Яна</span><span>Новогодняя магия · 2026</span></footer>
   <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
   <div class="toast" id="toast" role="status" hidden></div>
-  <audio id="music" data-asset-src="assets/audio/winter.mp3" preload="auto" autoplay loop></audio>
+  <audio id="music" data-asset-src="assets/audio/winter.mp3" preload="auto" loop></audio>
 
   <dialog id="story-dialog" aria-labelledby="story-dialog-title">
     <div class="dialog-header"><div><h2 id="story-dialog-title">Твоё новогоднее чудо</h2><p>История, которой хочется поделиться</p></div><button type="button" class="icon-button" id="close-story" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -193,8 +218,23 @@ h1,h2,h3,h1 em,h2 em,h3 em,.preloader-title,.preloader-line,.secret strong{font-
 <script>
 (() => {
 'use strict';
-const embeddedAssets=JSON.parse(document.getElementById('embedded-assets').textContent);
-function resolveAsset(path){return embeddedAssets[path]||path;}
+const assetNode=document.getElementById('embedded-assets');
+const embeddedAssets=JSON.parse(assetNode.textContent);
+assetNode.remove();
+const assetURLs=new Map();
+function resolveAsset(path){
+ if(assetURLs.has(path))return assetURLs.get(path);
+ const data=embeddedAssets[path];if(!data)return path;
+ // Decode only assets that are actually used, and keep short URLs in cloned image nodes.
+ try{
+  const comma=data.indexOf(','),mime=data.slice(5,data.indexOf(';'));
+  if(comma<0||!data.slice(0,comma).includes(';base64'))return data;
+  const binary=atob(data.slice(comma+1)),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+  assetURLs.set(path,url);delete embeddedAssets[path];return url;
+ }catch{return data;}
+}
 for(const el of document.querySelectorAll('[data-asset-src]')){el.src=resolveAsset(el.dataset.assetSrc);el.removeAttribute('data-asset-src');}
 for(const el of document.querySelectorAll('[data-asset-href]')){el.href=resolveAsset(el.dataset.assetHref);el.removeAttribute('data-asset-href');}
 document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();location.reload();});
@@ -1056,7 +1096,7 @@ const PHOTOS = {
   }
 };
 
-for(const photo of Object.values(PHOTOS)){photo.src=resolveAsset(photo.src);photo.thumb=resolveAsset(photo.thumb);}
+// Photo assets are resolved on demand to avoid decoding all 124 images on mobile startup.
 
 
 const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -1178,7 +1218,11 @@ async function createStory({sign,photoInfo,variant,decoration=null}){
 
 
 const $=s=>document.querySelector(s);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+let motionChoice='auto';
+try{const saved=localStorage.getItem('yana-motion-v1');if(saved==='on'||saved==='off')motionChoice=saved;}catch{}
+const reduced={get matches(){return motionChoice==='off'||(motionChoice!=='on'&&motionQuery.matches);}};
+document.documentElement.dataset.motion=reduced.matches?'off':'on';
 let current=null,storyVersion='vk',storyBlob=null,storyURL=null,generationId=0,spinRunning=false,soundOptOut=false,toastTimer;
 const storyCache=new Map();let decorationPromise;
 
@@ -1204,12 +1248,93 @@ for(const [index,line] of ['КАКОЙ МАНИКЮР','НА ДЕКАБРЬ','П
 }
 introTitle.classList.add('assembling');
 for(let i=0;i<42;i++){const star=document.createElement('span');star.textContent=i%3?'·':'✦';star.style.left=(2+(i*37)%96)+'%';star.style.top=(2+(i*61)%94)+'%';star.style.fontSize=(i%3?12:10+i%5*2)+'px';star.style.animationDelay=(-i*.29)+'s';$('#intro-stars').append(star);}
+// A single, time-based loop for the ribbon and snow. No dependency on CSS animation timers.
+function createMotionController(track){
+ const snow=$('#snow'),canvas=document.createElement('canvas');
+ canvas.setAttribute('aria-hidden','true');snow.replaceChildren(canvas);
+ const context=canvas.getContext('2d');
+ const sprite=document.createElement('canvas');sprite.width=64;sprite.height=64;
+ const pen=sprite.getContext('2d');
+ if(pen){
+  pen.scale(2,2);pen.strokeStyle='#f6ddaf';pen.lineWidth=1.1;pen.lineCap='round';
+  const lines=[[[16,2],[16,30]],[[4,9],[28,23]],[[4,23],[28,9]],[[12,5],[16,9],[20,5]],[[12,27],[16,23],[20,27]],[[5,14],[10,13],[9,8]],[[27,18],[22,19],[23,24]],[[9,24],[10,19],[5,18]],[[23,8],[22,13],[27,14]]];
+  lines.forEach(points=>{pen.beginPath();pen.moveTo(...points[0]);points.slice(1).forEach(p=>pen.lineTo(...p));pen.stroke();});
+ }
+ const flakes=Array.from({length:28},(_,i)=>({x:((i*47+9)%100)/100,y:((i*31+7)%100)/100,angle:i*.7,size:8+i%4*3,speed:16+i%6*3}));
+ let frame=0,lastTime=null,elapsed=0,phase=0,width=0,height=0,loopWidth=0,homeInView=true;
+ const carousel=track.parentElement;
+ function renderRibbon(){
+  if(loopWidth>0&&!reduced.matches)track.style.transform=`translate3d(${((phase-1)*loopWidth).toFixed(2)}px,0,0)`;
+ }
+ function measure(){
+  const rect=snow.getBoundingClientRect();width=Math.max(1,rect.width||innerWidth);height=Math.max(1,rect.height||innerHeight);
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+  if(context)context.setTransform(ratio,0,0,ratio,0,0);
+  loopWidth=track.firstElementChild.getBoundingClientRect().width;
+  renderRibbon();
+ }
+ function stopped(){return document.hidden||reduced.matches||document.body.classList.contains('intro-active');}
+ function tick(now){
+  frame=0;if(stopped()){lastTime=null;elapsed=0;return;}
+  const delta=lastTime===null?0:Math.min(Math.max((now-lastTime)/1000,0),.1);lastTime=now;elapsed+=delta;
+  const budget=width<=700?1/30:1/60;
+  if(elapsed>=budget||delta===0){
+   const step=elapsed;elapsed=0;
+   if(!$('#welcome').hidden&&homeInView&&loopWidth>0){phase=(phase+step/84)%1;renderRibbon();}
+   if(context&&pen){
+    context.clearRect(0,0,width,height);
+    const count=width<=700?18:28;
+    for(let i=0;i<count;i++){
+     const flake=flakes[i];flake.y=(flake.y+step*flake.speed/(height+40))%1;flake.angle+=step*.08;
+     const y=flake.y*(height+40)-20,x=flake.x*width+Math.sin(flake.angle)*14;
+     context.save();context.globalAlpha=.32;context.translate(x,y);context.rotate(flake.angle);
+     context.drawImage(sprite,-flake.size/2,-flake.size/2,flake.size,flake.size);context.restore();
+    }
+   }
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+  if(stopped()){if(frame)cancelAnimationFrame(frame);frame=0;lastTime=null;elapsed=0;return;}
+  if(!frame){lastTime=null;elapsed=0;frame=requestAnimationFrame(tick);}
+ }
+ function restore(){measure();sync();}
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pagehide',()=>{if(frame)cancelAnimationFrame(frame);frame=0;lastTime=null;elapsed=0;});
+ window.addEventListener('pageshow',restore);
+ window.addEventListener('resize',measure,{passive:true});
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',measure,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(measure).observe(carousel);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{homeInView=entries[0].isIntersecting;},{threshold:0}).observe(carousel);
+ measure();sync();return {sync,measure};
+}
+
 const galleryTrack=$('#manicure-track');
-// Two identical groups meet at exactly half the track width, so the loop has no jump.
 const galleryCopy=galleryTrack.firstElementChild.cloneNode(true);
 galleryCopy.setAttribute('aria-hidden','true');galleryCopy.inert=true;galleryTrack.append(galleryCopy);
-function scheduleGallery(){galleryTrack.style.animationPlayState=document.hidden||$('#welcome').hidden||document.body.classList.contains('intro-active')?'paused':'running';}
-document.addEventListener('visibilitychange',scheduleGallery);scheduleGallery();
+const motionController=createMotionController(galleryTrack);
+function scheduleGallery(){motionController.measure();motionController.sync();}
+function applyMotionSettings(){
+ const enabled=!reduced.matches;
+ document.documentElement.dataset.motion=enabled?'on':'off';
+ const button=$('#motion-toggle');
+ button.setAttribute('aria-pressed',String(enabled));
+ button.setAttribute('aria-label',enabled?'Остановить анимацию':'Включить анимацию');
+ button.title=enabled?'Остановить движение фотографий и снега':'Включить движение фотографий и снега';
+ if(enabled)galleryTrack.parentElement.scrollLeft=0;
+ motionController.measure();motionController.sync();
+ if(!enabled)document.querySelectorAll('.heading-reveal').forEach(el=>el.classList.add('is-visible'));
+}
+$('#motion-toggle').addEventListener('click',()=>{
+ motionChoice=reduced.matches?'on':'off';
+ try{localStorage.setItem('yana-motion-v1',motionChoice);}catch{}
+ applyMotionSettings();
+ toast(reduced.matches?'Анимация выключена':'Движение фотографий и снег включены');
+});
+if(motionQuery.addEventListener)motionQuery.addEventListener('change',applyMotionSettings);
+else if(motionQuery.addListener)motionQuery.addListener(applyMotionSettings);
+applyMotionSettings();
 
 const headingObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('is-visible');headingObserver.unobserve(entry.target);}}},{threshold:.15,rootMargin:'0px 0px -24px 0px'}):null;
 function revealHeadings(container){
@@ -1219,8 +1344,7 @@ function revealHeadings(container){
 }
 
 for(const id of ['date-orbit','magic-orbit'])$('#'+id).innerHTML=wheelSVG();
-const snowflake='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M16 2v28M4 9l24 14M4 23 28 9M12 5l4 4 4-4M12 27l4-4 4 4M5 14l5-1-1-5M27 18l-5 1 1 5M9 24l1-5-5-1M23 8l-1 5 5 1"/></svg>';
-for(let i=0;i<36;i++){const f=document.createElement('i');f.innerHTML=snowflake;f.style.left=((i*47)%100)+'%';f.style.setProperty('--size',(8+i%4*3)+'px');f.style.setProperty('--drift',((i%2?1:-1)*(12+i%5*5))+'px');f.style.animationDelay=(-i*2.7)+'s';f.style.animationDuration=(19+i%6*3)+'s';$('#snow').appendChild(f);}
+// Snow is rendered by the shared motion controller above.
 function clearDateError(){$('#date-error').textContent='';$('#birth-date').removeAttribute('aria-invalid');}
 $('#birth-date').addEventListener('input',event=>{
  const input=event.target,position=input.selectionStart,digitsBefore=input.value.slice(0,position).replace(/\D/g,'').length;
@@ -1232,13 +1356,53 @@ $('#birth-date').addEventListener('keydown',event=>{
 });
 function showStage(id){document.querySelectorAll('.stage').forEach(s=>s.hidden=s.id!==id);window.scrollTo({top:0,behavior:'instant'});const heading=$('#'+id).querySelector('h1,h2');if(heading&&!heading.hasAttribute('tabindex'))heading.tabIndex=-1;if(id!=='welcome')heading?.focus({preventScroll:true});revealHeadings($('#'+id));scheduleGallery();}
 function toast(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,4500);}
-function updateSound(){const playing=!$('#music').paused;$('#sound-toggle').setAttribute('aria-pressed',String(playing));$('#sound-toggle').setAttribute('aria-label',playing?'Выключить музыку':'Включить музыку');$('#sound-toggle').title=playing?'Выключить музыку':'Включить музыку';}
-async function playMusic(silent=false){try{$('#music').volume=.3;await $('#music').play();}catch{if(!silent)toast('Музыку можно включить кнопкой звука сверху.');}updateSound();}
-$('#music').addEventListener('play',updateSound);$('#music').addEventListener('pause',updateSound);
-$('#sound-toggle').addEventListener('click',()=>{if($('#music').paused){soundOptOut=false;playMusic();}else{soundOptOut=true;$('#music').pause();}});
-function startSoundOnInteraction(event){if(!soundOptOut&&$('#music').paused&&!event.target.closest?.('#sound-toggle'))playMusic(true);}
-document.addEventListener('pointerdown',startSoundOnInteraction);document.addEventListener('keydown',startSoundOnInteraction);
+const music=$('#music');
+let audioAttempt=0,resumeSound=false;
+function updateSound(){
+ const playing=!music.paused&&!music.ended;
+ const button=$('#sound-toggle');
+ button.setAttribute('aria-pressed',String(playing));
+ button.setAttribute('aria-label',playing?'Выключить музыку':'Включить музыку');
+ button.title=playing?'Выключить музыку':'Включить музыку касанием';
+}
+function playMusic(silent=false){
+ if(soundOptOut||document.hidden)return Promise.resolve(false);
+ const attempt=++audioAttempt;let request;
+ // This call must remain synchronous inside touchend/pointerup/click: no await, timer or fetch before play().
+ try{music.volume=.3;request=music.play();}catch(error){return failed(error);}
+ return Promise.resolve(request).then(()=>{
+  if(soundOptOut||document.hidden){music.pause();updateSound();return false;}
+  music.dataset.audioState='playing';updateSound();return true;
+ },failed);
+ function failed(error){
+  if(attempt===audioAttempt){
+   music.dataset.audioState=error&&error.name==='NotAllowedError'?'needs-tap':'unavailable';updateSound();
+   if(!silent)toast(error&&error.name==='NotAllowedError'?'Коснись кнопки звука ещё раз, чтобы разрешить музыку.':'Музыка пока не запустилась. Проверь громкость и попробуй ещё раз.');
+  }
+  return false;
+ }
+}
+for(const event of ['play','playing','pause','ended','error'])music.addEventListener(event,updateSound);
+$('#sound-toggle').addEventListener('click',()=>{
+ if(!music.paused){soundOptOut=true;resumeSound=false;++audioAttempt;music.pause();updateSound();}
+ else{soundOptOut=false;playMusic();}
+});
+function startSoundOnInteraction(event){
+ if(event.isTrusted===false||soundOptOut||!music.paused)return;
+ const target=event.target&&event.target.nodeType===3?event.target.parentElement:event.target;
+ if(target&&target.closest&&target.closest('#sound-toggle'))return;
+ if(event.type==='keydown'&&(event.repeat||event.key==='Escape'||event.ctrlKey||event.metaKey||event.altKey))return;
+ playMusic(true);
+}
+// Touch pointerdown does not grant the same user activation as a desktop mouse press.
+for(const event of ['pointerup','touchend','click','keydown'])document.addEventListener(event,startSoundOnInteraction,{capture:true,passive:true});
+function pauseBackgroundAudio(){resumeSound=resumeSound||!music.paused;music.pause();updateSound();}
+function restoreAudio(){if(resumeSound&&!document.hidden&&!soundOptOut){resumeSound=false;playMusic(true);}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseBackgroundAudio();else restoreAudio();});
+window.addEventListener('pagehide',pauseBackgroundAudio);
+window.addEventListener('pageshow',restoreAudio);
 playMusic(true);
+
 $('#begin').addEventListener('click',()=>{if($('#music').paused&&!soundOptOut)playMusic(true);showStage('birthday');});
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>showStage(b.dataset.back)));
 $('#again').addEventListener('click',()=>{showStage('birthday');clearDateError();});
@@ -1254,11 +1418,11 @@ async function runMagic(){
  spinRunning=true;showStage('magic');const ring=$('#magic-orbit');ring.style.transition='none';ring.style.transform='rotate(0deg)';$('.magic-wheel-wrap').classList.remove('settled');$('#magic-status').textContent='Звёзды выбирают оттенок твоего декабря…';
  const selected=PHOTOS[current.photoId];const chosenImage=loadImage(selected.src).catch(()=>null);
  const duration=reduced.matches?650:5600;
- const pool=[6803,6807,6808,6801,6854,6805,6855,6806];let photoIndex=0;const swap=setInterval(()=>{$('#wheel-photo').src=PHOTOS[pool[photoIndex++%pool.length]].thumb;},reduced.matches?99999:420);
+ const pool=[6803,6807,6808,6801,6854,6805,6855,6806];let photoIndex=0;const swap=setInterval(()=>{$('#wheel-photo').src=resolveAsset(PHOTOS[pool[photoIndex++%pool.length]].thumb);},reduced.matches?99999:420);
  ring.getBoundingClientRect();
  requestAnimationFrame(()=>{ring.style.transition=`transform ${duration}ms cubic-bezier(.12,.72,.13,1)`;ring.style.transform=`rotate(${targetRotation(current.sign.index)}deg)`;});
  const msg=setTimeout(()=>$('#magic-status').textContent='Твоё созвездие бережно хранит ответ…',reduced.matches?300:2900);
- await new Promise(resolve=>setTimeout(resolve,duration));clearInterval(swap);clearTimeout(msg);$('#wheel-photo').src=selected.thumb;$('.magic-wheel-wrap').classList.add('settled');$('#magic-status').textContent=current.sign.name+' — звёзды выбрали тебя';
+ await new Promise(resolve=>setTimeout(resolve,duration));clearInterval(swap);clearTimeout(msg);$('#wheel-photo').src=resolveAsset(selected.thumb);$('.magic-wheel-wrap').classList.add('settled');$('#magic-status').textContent=current.sign.name+' — звёзды выбрали тебя';
  await Promise.race([chosenImage,new Promise(resolve=>setTimeout(resolve,1200))]);
  await new Promise(resolve=>setTimeout(resolve,reduced.matches?100:650));renderResult();spinRunning=false;
 }
@@ -1266,7 +1430,7 @@ async function runMagic(){
 function renderResult(){
  const {sign,photoId}=current;const photo=PHOTOS[photoId];$('#result-title').textContent=sign.name;$('#result-symbol').innerHTML=symbolSVG(sign.index);$('#horoscope-title').textContent=sign.title;
  $('#horoscope-body').replaceChildren(...sign.paragraphs.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));$('#horoscope-secret').textContent=sign.secret;$('#manicure-description').textContent=sign.manicure;
- $('#result-photo').src=photo.src;$('#result-photo').alt='Маникюр для знака '+sign.name+': '+sign.manicure;$('#result-photo').style.objectPosition=`${photo.focus[0]*100}% ${photo.focus[1]*100}%`;
+ $('#result-photo').src=resolveAsset(photo.src);$('#result-photo').alt='Маникюр для знака '+sign.name+': '+sign.manicure;$('#result-photo').style.objectPosition=`${photo.focus[0]*100}% ${photo.focus[1]*100}%`;
  $('#result-photo').onerror=()=>toast('Фото пока не загрузилось. Проверь интернет и обнови страницу.');
  showStage('result');$('#announcer').textContent=`Твоё предсказание готово. ${sign.name}. ${sign.title}.`;
 }
